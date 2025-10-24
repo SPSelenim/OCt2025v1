@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2025-10-24T19:09:07 IST" name="Suite" finished-at="2025-10-24T19:09:11 IST" duration-ms="4458">
+    <groups>
+    </groups>
+    <test started-at="2025-10-24T19:09:07 IST" name="Test" finished-at="2025-10-24T19:09:11 IST" duration-ms="4458">
+      <class name="ModuleSearch.Search1">
+        <test-method is-config="true" signature="tearUp()[pri:0, instance:ModuleSearch.Search1@1a04f701]" started-at="2025-10-24T19:09:05 IST" name="tearUp" finished-at="2025-10-24T19:09:07 IST" duration-ms="1926" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearUp -->
+        <test-method signature="TestCase1()[pri:0, instance:ModuleSearch.Search1@1a04f701]" started-at="2025-10-24T19:09:07 IST" name="TestCase1" finished-at="2025-10-24T19:09:11 IST" duration-ms="4409" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TestCase1 -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:ModuleSearch.Search1@1a04f701]" started-at="2025-10-24T19:09:11 IST" name="tearDown" finished-at="2025-10-24T19:09:11 IST" duration-ms="284" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- ModuleSearch.Search1 -->
+    </test> <!-- Test -->
+  </suite> <!-- Suite -->
+</testng-results>
