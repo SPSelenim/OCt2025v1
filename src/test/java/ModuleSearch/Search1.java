@@ -1,8 +1,8 @@
 package ModuleSearch;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.Assert;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.Test;
@@ -24,19 +24,14 @@ public class Search1 {
 
 	@Test
 	public void TestCase1() {
+		POMSearch1 ss = new POMSearch1(driver);
+		ss.SendFirstName("Diwali");
+		ss.SendLastName("Happy");
+		ss.ClickQA();
 
-		try {
-
-			POMSearch1 ss=new POMSearch1(driver);
-			ss.SendFirstName("Diwali");
-			ss.SendLastName("Happy");
-			ss.ClickQA();
-			String strActual=driver.findElement(By.xpath("//b")).getText();
-			System.out.println("PRINTTED : "+strActual);
-			
-		} catch (Exception e) {
-			System.out.println(e.getMessage());
-		}
+		String strActual = ss.getBoldText();
+		System.out.println("PRINTTED : " + strActual);
+		Assert.assertEquals(strActual, "Hello QA", "Bold text on QA page after clicking QA link");
 	}
 
 	@AfterSuite

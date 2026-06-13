@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FullStack QA Mindset Demo App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            background: #004aad;
+            color: #fff;
+        }
+        header img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        .container {
+            width: 100%;
+            max-width: 480px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h2, h3 {
+            text-align: center;
+        }
+        label {
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background: #004aad;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #00347a;
+        }
+        .link-list a {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background: #e8eef7;
+            text-decoration: none;
+            border-radius: 6px;
+            color: #000;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .nav-buttons button {
+            width: 48%;
+        }
+        .field-box {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: #fafafa;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="D:\RData\Sathish\TestingAIv1.png" alt="Logo" />
+    <h2>FullStack QA Mindset</h2>
+</header>
+
+<!-- LOGIN SCREEN -->
+<div class="container" id="loginScreen">
+    <h2>Login</h2>
+
+    <label>Username / Email:</label>
+    <input type="text" id="username" placeholder="Enter username or email" />
+
+    <label>Password:</label>
+    <input type="password" id="password" placeholder="Enter password" />
+
+    <label>
+        <input type="checkbox" id="remember" /> Remember Me
+    </label>
+
+    <button onclick="validateLogin()">Login</button>
+</div>
+
+<!-- HOME SCREEN -->
+<div class="container" id="homeScreen" style="display:none;">
+    <h2>Welcome to FullStack QA Mindset</h2>
+    <h3>Select Web Field Category</h3>
+
+    <div class="link-list">
+        <a href="#" onclick="openPage('textFields')">1. Text Input Fields</a>
+        <a href="#" onclick="openPage('selectionFields')">2. Selection Fields</a>
+        <a href="#" onclick="openPage('buttonFields')">3. Buttons</a>
+        <a href="#" onclick="openPage('fileUpload')">4. File Upload Fields</a>
+        <a href="#" onclick="openPage('dateTime')">5. Date & Time Fields</a>
+        <a href="#" onclick="openPage('securityFields')">6. Verification & Security Fields</a>
+        <a href="#" onclick="openPage('navigation')">7. Navigation Elements</a>
+        <a href="#" onclick="openPage('uiComponents')">8. UI Components</a>
+        <a href="#" onclick="openPage('mediaFields')">9. Media Fields</a>
+        <a href="#" onclick="openPage('specialInputs')">10. Other Special Inputs</a>
+    </div>
+</div>
+
+<!-- TEMPLATE FOR PAGES -->
+<div class="container" id="pageTemplate" style="display:none;"></div>
+
+<script>
+function validateLogin() {
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    if (username === "" || password === "") {
+        alert("Username/Email and Password cannot be empty.");
+        return;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const isEmail = emailPattern.test(username);
+
+    if (!isEmail && username.length < 4) {
+        alert("Enter valid username or email.");
+        return;
+    }
+
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("homeScreen").style.display = "block";
+}
+
+function openPage(pageType) {
+    document.getElementById("homeScreen").style.display = "none";
+    const page = document.getElementById("pageTemplate");
+    page.style.display = "block";
+
+    let html = `<button onclick=\"goHome()\">Home</button> <button onclick=\"goBack()\">Back</button><br><br>`;
+
+    if (pageType === "textFields") {
+        html += `
+            <h2>Text Input Fields</h2>
+            <div class='field-box'>Username: <input type='text'></div>
+            <div class='field-box'>Email: <input type='email'></div>
+            <div class='field-box'>Password: <input type='password'></div>
+            <div class='field-box'>Search: <input type='search'></div>
+            <div class='field-box'>Phone: <input type='tel'></div>
+            <div class='field-box'>Address: <input type='text'></div>
+            <div class='field-box'>OTP: <input type='number'></div>
+            <div class='field-box'>Comments: <textarea></textarea></div>`;
+    }
+    else if (pageType === "selectionFields") {
+        html += `
+            <h2>Selection Fields</h2>
+            <div class='field-box'>Country: <select><option>India</option><option>USA</option><option>UK</option><option>South Koreya</option></select></div>
+            <div class='field-box'>Gender: <input type='radio'>Male <input type='radio'>Female</div>
+            <div class='field-box'>Preferences: <input type='checkbox'>Option 1 <input type='checkbox'>Option 2</div>`;
+    }
+    else if (pageType === "buttonFields") {
+        html += `
+            <h2>Buttons</h2>
+            <button>Login</button>
+            <button>Submit</button>
+            <button>Cancel</button>
+            <button>Next</button>`;
+    }
+    else if (pageType === "fileUpload") {
+        html += `<h2>File Upload</h2><input type='file'>`;
+    }
+    else if (pageType === "dateTime") {
+        html += `<h2>Date & Time</h2><input type='date'> <input type='time'>`;
+    }
+    else if (pageType === "securityFields") {
+        html += `<h2>Security Fields</h2><input placeholder='Enter Captcha'>`;
+    }
+    else if (pageType === "navigation") {
+        html += `<h2>Navigation Elements</h2><a href='#'>Sample Link</a>`;
+    }
+    else if (pageType === "uiComponents") {
+        html += `<h2>UI Components</h2><button onclick='alert("Popup opened")'>Open Modal</button>`;
+    }
+    else if (pageType === "mediaFields") {
+        html += `<h2>Media Fields</h2><img src='/mnt/data/TestingAIv1.png' width='100'>`;
+    }
+    else if (pageType === "specialInputs") {
+        html += `<h2>Special Inputs</h2><input type='range'> <label>Toggle:</label><input type='checkbox'>`;
+    }
+
+    page.innerHTML = html;
+}
+
+function goBack() {
+    document.getElementById("pageTemplate").style.display = "none";
+    document.getElementById("homeScreen").style.display = "block";
+}
+function goHome() {
+    goBack();
+}
+</script>
+</body>
+</html>

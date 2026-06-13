@@ -1,0 +1,12 @@
+-------------------------------------------------------------------------------
+Test set: ModuleLogin.Login_TC_LOGIN_001
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 16.986 sec <<< FAILURE! - in ModuleLogin.Login_TC_LOGIN_001
+tcLogin001_validCredentials_redirectsToWelcomeScreen(ModuleLogin.Login_TC_LOGIN_001)  Time elapsed: 0.1 sec  <<< FAILURE!
+java.lang.Error: Unresolved compilation problems: 
+	WelcomePage cannot be resolved to a type
+	WelcomePage cannot be resolved to a type
+	WelcomePage cannot be resolved to a variable
+
+	at ModuleLogin.Login_TC_LOGIN_001.tcLogin001_validCredentials_redirectsToWelcomeScreen(Login_TC_LOGIN_001.java:40)
+

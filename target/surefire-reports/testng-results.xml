@@ -1,25 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+<testng-results ignored="0" total="1" passed="0" failed="1" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2025-10-24T19:09:07 IST" name="Suite" finished-at="2025-10-24T19:09:11 IST" duration-ms="4458">
+  <suite started-at="2026-05-30T18:28:22 IST" name="Surefire suite" finished-at="2026-05-30T18:28:22 IST" duration-ms="703">
     <groups>
     </groups>
-    <test started-at="2025-10-24T19:09:07 IST" name="Test" finished-at="2025-10-24T19:09:11 IST" duration-ms="4458">
-      <class name="ModuleSearch.Search1">
-        <test-method is-config="true" signature="tearUp()[pri:0, instance:ModuleSearch.Search1@1a04f701]" started-at="2025-10-24T19:09:05 IST" name="tearUp" finished-at="2025-10-24T19:09:07 IST" duration-ms="1926" status="PASS">
+    <test started-at="2026-05-30T18:28:22 IST" name="Surefire test" finished-at="2026-05-30T18:28:22 IST" duration-ms="703">
+      <class name="ModuleLogin.Login_TC_LOGIN_001">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:ModuleLogin.Login_TC_LOGIN_001@8b96fde]" started-at="2026-05-30T18:28:13 IST" name="setUp" finished-at="2026-05-30T18:28:22 IST" duration-ms="8771" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- tearUp -->
-        <test-method signature="TestCase1()[pri:0, instance:ModuleSearch.Search1@1a04f701]" started-at="2025-10-24T19:09:07 IST" name="TestCase1" finished-at="2025-10-24T19:09:11 IST" duration-ms="4409" status="PASS">
+        </test-method> <!-- setUp -->
+        <test-method signature="tcLogin001_validCredentials_redirectsToWelcomeScreen()[pri:0, instance:ModuleLogin.Login_TC_LOGIN_001@8b96fde]" started-at="2026-05-30T18:28:22 IST" name="tcLogin001_validCredentials_redirectsToWelcomeScreen" description="TC-LOGIN-001: Valid credentials redirect to Welcome Screen with category links" finished-at="2026-05-30T18:28:22 IST" duration-ms="32" status="FAIL">
+          <exception class="java.lang.Error">
+            <message>
+              <![CDATA[Unresolved compilation problems: 
+WelcomePage cannot be resolved to a type
+WelcomePage cannot be resolved to a type
+WelcomePage cannot be resolved to a variable
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.Error: Unresolved compilation problems: 
+WelcomePage cannot be resolved to a type
+WelcomePage cannot be resolved to a type
+WelcomePage cannot be resolved to a variable
+
+at ModuleLogin.Login_TC_LOGIN_001.tcLogin001_validCredentials_redirectsToWelcomeScreen(Login_TC_LOGIN_001.java:40)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+at org.testng.TestRunner.privateRun(TestRunner.java:741)
+at org.testng.TestRunner.run(TestRunner.java:616)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:115)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:129)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:113)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:111)
+at org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:203)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:155)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:103)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.Error -->
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- TestCase1 -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:ModuleSearch.Search1@1a04f701]" started-at="2025-10-24T19:09:11 IST" name="tearDown" finished-at="2025-10-24T19:09:11 IST" duration-ms="284" status="PASS">
+        </test-method> <!-- tcLogin001_validCredentials_redirectsToWelcomeScreen -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:ModuleLogin.Login_TC_LOGIN_001@8b96fde]" started-at="2026-05-30T18:28:23 IST" name="tearDown" finished-at="2026-05-30T18:28:29 IST" duration-ms="5969" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-      </class> <!-- ModuleSearch.Search1 -->
-    </test> <!-- Test -->
-  </suite> <!-- Suite -->
+      </class> <!-- ModuleLogin.Login_TC_LOGIN_001 -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
 </testng-results>
