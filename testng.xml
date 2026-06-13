@@ -4,6 +4,7 @@
   <test thread-count="5" name="Test">
     <classes>
       <class name="ModuleSearch.Search1"/>
+      <class name="ModuleLogin.Login_TC_LOGIN_001"/>
     </classes>
   </test> <!-- Test -->
 </suite> <!-- Suite -->
